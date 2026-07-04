@@ -1,0 +1,624 @@
+/* Result Container */
+.result-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.result-content {
+    max-width: 900px;
+    width: 100%;
+    animation: fadeInUp 0.6s ease;
+}
+
+/* Header */
+.result-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.result-title {
+    font-size: 2.5rem;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+}
+
+.result-topic {
+    color: #4a5568;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.8);
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+}
+
+/* ✅ Step 8: Circular Score Indicator */
+.score-circle-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.score-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: scaleIn 0.8s ease;
+    position: relative;
+}
+
+.score-circle::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.1;
+}
+
+.score-circle-inner {
+    text-align: center;
+    color: white;
+    z-index: 1;
+}
+
+.score-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-total {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.score-percentage {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 4px;
+    opacity: 0.95;
+}
+
+/* ✅ Step 4: Score Details Grid */
+.score-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.score-detail-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.score-detail-card:hover {
+    transform: translateY(-4px);
+}
+
+.detail-icon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.detail-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.score-detail-card.correct .detail-value {
+    color: #48bb78;
+}
+
+.score-detail-card.wrong .detail-value {
+    color: #fc8181;
+}
+
+.score-detail-card.total .detail-value {
+    color: #667eea;
+}
+
+.score-detail-card.percentage .detail-value {
+    font-size: 1.8rem;
+}
+
+/* ✅ Step 6: Performance Message */
+.performance-message {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 2rem;
+    border-left: 5px solid;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.message-emoji {
+    font-size: 2.5rem;
+}
+
+.message-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 4px 0;
+}
+
+.message-sub {
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+/* ✅ Step 9: Review Section */
+.review-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.review-title {
+    font-size: 1.3rem;
+    color: #2d3748;
+    margin-bottom: 1rem;
+}
+
+.review-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-stat {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.review-stat.correct {
+    background: #f0fff4;
+    color: #22543d;
+}
+
+.review-stat.wrong {
+    background: #fff5f5;
+    color: #9b2c2c;
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.review-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.review-list::-webkit-scrollbar-track {
+    background: #f7fafc;
+    border-radius: 10px;
+}
+
+.review-list::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 10px;
+}
+
+.review-item {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 1rem;
+    border-left: 4px solid #e2e8f0;
+}
+
+.review-item.correct {
+    border-left-color: #48bb78;
+}
+
+.review-item.wrong {
+    border-left-color: #fc8181;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.review-number {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.review-badge {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.review-badge.correct {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.review-badge.wrong {
+    background: #fed7d7;
+    color: #9b2c2c;
+}
+
+.review-difficulty {
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.review-question {
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.review-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.review-answer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.review-answer.user-answer {
+    background: #edf2f7;
+}
+
+.review-answer.correct-answer {
+    background: #f0fff4;
+}
+
+.answer-label {
+    font-size: 0.85rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.answer-value {
+    font-weight: 600;
+}
+
+.answer-value.correct {
+    color: #48bb78;
+}
+
+.answer-value.wrong {
+    color: #fc8181;
+}
+
+.answer-wrong-icon,
+.answer-correct-icon {
+    font-size: 1.1rem;
+}
+
+.answer-wrong-icon {
+    color: #fc8181;
+}
+
+.answer-correct-icon {
+    color: #48bb78;
+}
+
+.review-options {
+    margin-top: 4px;
+}
+
+.options-label {
+    font-size: 0.8rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.options-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.option-tag {
+    padding: 2px 10px;
+    background: white;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    border: 1px solid #e2e8f0;
+}
+
+.option-tag.correct-option {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.option-tag.wrong-option {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+/* ✅ Step 10 & 11: Action Buttons */
+.result-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.action-btn {
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.retry-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.retry-btn:hover {
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.new-topic-btn {
+    background: #edf2f7;
+    color: #2d3748;
+}
+
+.new-topic-btn:hover {
+    background: #e2e8f0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* Footer */
+.result-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.result-footer-text {
+    color: #4a5568;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.result-footer-sub {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* Loading State */
+.result-loading {
+    text-align: center;
+    padding: 3rem;
+    color: #4a5568;
+    font-size: 1.2rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .result-title {
+        font-size: 2rem;
+    }
+
+    .score-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-value {
+        font-size: 2.5rem;
+    }
+
+    .result-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-btn {
+        justify-content: center;
+        padding: 14px 20px;
+    }
+
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .review-stats {
+        flex-wrap: wrap;
+    }
+
+    .options-list {
+        flex-direction: column;
+    }
+
+    .option-tag {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .score-details-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .score-detail-card {
+        padding: 0.75rem;
+    }
+
+    .detail-value {
+        font-size: 1.2rem;
+    }
+
+    .result-content {
+        padding: 0 10px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .result-container {
+        background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    }
+
+    .result-title {
+        color: #e2e8f0;
+    }
+
+    .result-topic {
+        background: rgba(45, 55, 72, 0.8);
+        color: #e2e8f0;
+    }
+
+    .score-detail-card,
+    .performance-message,
+    .review-section {
+        background: #2d3748;
+    }
+
+    .detail-label,
+    .message-sub,
+    .result-footer-text,
+    .review-number,
+    .answer-label,
+    .options-label {
+        color: #a0aec0;
+    }
+
+    .review-item {
+        background: #4a5568;
+    }
+
+    .review-question {
+        color: #e2e8f0;
+    }
+
+    .review-answer.user-answer {
+        background: #4a5568;
+    }
+
+    .option-tag {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+
+    .new-topic-btn {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+
+    .new-topic-btn:hover {
+        background: #5a6a7a;
+    }
+
+    .result-footer {
+        border-top-color: #4a5568;
+    }
+
+    .result-footer-sub {
+        color: #a0aec0;
+    }
+
+    .review-list::-webkit-scrollbar-track {
+        background: #2d3748;
+    }
+
+    .review-list::-webkit-scrollbar-thumb {
+        background: #4a5568;
+    }
+}
